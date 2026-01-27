@@ -1,18 +1,24 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My E-Commerce</title>
-    <link rel="stylesheet" href="style.css">
+  <title>My E-Commerce</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<h1>Welcome to My Shop</h1>
-
-<div class="product">
-    <h2>T-Shirt</h2>
-    <p>Price: ₹500</p>
-    <button onclick="addToCart()">Add to Cart</button>
+<div class="cart-icon" onclick="goToCart()">
+  🛒
+  <span id="cart-count">0</span>
 </div>
+
+<h1 class="main-title">Welcome to Hema's Shopping</h1>
+<div class="category-bar">
+  <button onclick="filterCategory('all')">All</button>
+  <button onclick="filterCategory('men')">Men</button>
+  <button onclick="filterCategory('women')">Women</button>
+  <button onclick="filterCategory('kids')">Kids</button>
+</div>
+
+<div id="product-list"></div>
 
 <script src="script.js"></script>
 </body>
