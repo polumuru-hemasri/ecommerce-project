@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Admin Dashboard</h1>
+<button onclick="logout()">Logout</button>
+<h2>Add Product</h2>
+<input type="text" id="productName" placeholder="Product Name">
+<input type="number" id="productPrice" placeholder="Price">
+<select id="category">
+  <option value="">Select Category</option>
+  <option value="men">Men</option>
+  <option value="women">Women</option>
+  <option value="kids">Kids</option>
+</select>
+<input type="text" id="productImage" placeholder="Image URL">
+<button onclick="addProduct()">Add Product</button>
+<p id="msg" style="color:green;"></p>
+<hr>
+<h2>All Products</h2>
+<div id="admin-products"></div>
+<script src="admin.js"></script>
+<script>
+  if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.href = "admin.html";
+  }
+  function logout() {
+    sessionStorage.removeItem("adminLoggedIn");
+    window.location.href = "admin.html";
+  }
+</script>
+</body>
+</html>
